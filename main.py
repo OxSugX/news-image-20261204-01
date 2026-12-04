@@ -30,8 +30,8 @@ FOOT = (185, 196, 214)     # footer text
 STORIES = [
     (
         "TSMC GROUNDBREAKING IN ARIZONA",
-        "Trump opens TSMC's fifth Arizona chip plant; a $265bn US bet, "
-        "21,000 jobs promised.",
+        "Trump breaks ground on TSMC's fifth Arizona plant; a $265bn US "
+        "bet, 21,000 jobs promised.",
         "$265 BN",
         "pledged US chip investment",
         "SOURCE: AP",
@@ -84,15 +84,15 @@ STORIES = [
         "bars",
     ),
     (
-        "SCORCHERS REACH WBBL FINAL",
-        "Perth beat Brisbane in a Super Over; Beth Mooney's unbeaten ton "
-        "seals the final.",
-        "100*",
-        "Mooney's unbeaten century",
-        "SOURCE: AUSTRALIAN HERALD",
-        (176, 58, 46),
-        (243, 222, 218),
-        "cricket",
+        "KIM HOME AFTER HISTORIC CHINA VISIT",
+        "Kim returns home Friday after the first North Korean state "
+        "visit to China in 44 years.",
+        "44 YRS",
+        "since last state visit to China",
+        "SOURCE: KCNA",
+        (146, 64, 90),
+        (245, 226, 232),
+        "globe",
     ),
 ]
 
@@ -200,14 +200,11 @@ def draw_bars(d, cx, cy, color):
               fill=(183, 121, 31))
 
 
-def draw_cricket(d, cx, cy, color):
-    d.polygon([(cx - 16, cy + 26), (cx - 2, cy + 22), (cx + 14, cy - 18),
-               (cx + 2, cy - 24), (cx - 16, cy + 26)], fill=color)
-    d.polygon([(cx + 2, cy - 24), (cx + 8, cy - 26), (cx + 20, cy - 18),
-               (cx + 14, cy - 18)], fill=color)
-    d.ellipse([cx + 8, cy + 10, cx + 28, cy + 30], fill=color)
-    d.arc([cx + 10, cy + 12, cx + 26, cy + 28], start=200, end=340,
-          fill=PAPER, width=2)
+def draw_globe(d, cx, cy, color):
+    d.ellipse([cx - 28, cy - 28, cx + 28, cy + 28], outline=color, width=4)
+    d.ellipse([cx - 12, cy - 28, cx + 12, cy + 28], outline=color, width=3)
+    d.line([cx - 28, cy - 12, cx + 28, cy - 12], fill=color, width=3)
+    d.line([cx - 28, cy + 12, cx + 28, cy + 12], fill=color, width=3)
 
 
 ICONS = {
@@ -216,7 +213,7 @@ ICONS = {
     "candle": draw_candle,
     "parliament": draw_parliament,
     "bars": draw_bars,
-    "cricket": draw_cricket,
+    "globe": draw_globe,
 }
 
 
@@ -275,7 +272,7 @@ def main():
         draw_panel(d, x, y, story)
 
     # footer: sources + the day repeated
-    d.text((W // 2, 936), "Sources: AP  ·  Reuters  ·  AAP  ·  Australian Herald",
+    d.text((W // 2, 936), "Sources: AP  ·  Reuters  ·  AAP  ·  KCNA",
            font=F_FOOT, fill=FOOT, anchor="ma")
     d.text((W // 2, 966), "THE WORLD IN ONE DAY — FRIDAY, 4 DECEMBER 2026",
            font=F_FOOT, fill=FOOT, anchor="ma")
